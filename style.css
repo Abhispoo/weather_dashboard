@@ -1,0 +1,511 @@
+/* -----------------------------
+   Global Styles & Reset
+------------------------------*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #141e30, #243b55);
+    --accent-gradient: linear-gradient(135deg, #56ccf2, #2f80ed);
+    --accent: #56ccf2;
+    --danger: #ff6b6b;
+    --text-primary: #ffffff;
+    --text-secondary: #d0d7ff;
+    --glass-bg: rgba(255, 255, 255, 0.09);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.3);
+    --radius-large: 24px;
+    --radius-medium: 18px;
+}
+
+/* Smooth fonts & transitions */
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    background-image: var(--bg-gradient);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* -----------------------------
+   App Container
+------------------------------*/
+.app {
+    width: 100%;
+    max-width: 1100px;
+    background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.06),
+            rgba(255, 255, 255, 0.01)
+        );
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(18px);
+    padding: 24px 26px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* -----------------------------
+   Header
+------------------------------*/
+.app-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+}
+
+.logo-text {
+    letter-spacing: 0.05em;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* -----------------------------
+   Search Section
+------------------------------*/
+.search-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+#city-input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    backdrop-filter: blur(10px);
+    transition: border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+#city-input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+#city-input:focus {
+    border-color: #8ac6ff;
+    box-shadow: 0 0 0 1px rgba(138, 198, 255, 0.6);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+#search-btn {
+    padding: 0 20px;
+    border-radius: 999px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-image: var(--accent-gradient);
+    color: #0b1220;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 10px 24px rgba(18, 108, 191, 0.5);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+#search-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(18, 108, 191, 0.7);
+}
+
+#search-btn:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 6px 16px rgba(18, 108, 191, 0.4);
+}
+
+.error-message {
+    min-height: 18px;
+    font-size: 0.85rem;
+    color: var(--danger);
+}
+
+/* -----------------------------
+   Recent Searches
+------------------------------*/
+.recent-searches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.recent-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.recent-header h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.clear-recent-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 2px 4px;
+}
+
+.clear-recent-btn:hover {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.recent-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.recent-btn {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s ease, transform 0.15s ease, border 0.2s ease;
+}
+
+.recent-btn:hover {
+    background: rgba(0, 0, 0, 0.55);
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-1px);
+}
+
+/* -----------------------------
+   Main Layout
+------------------------------*/
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.75fr);
+    gap: 18px;
+}
+
+/* Glass card utility */
+.glass {
+    background: var(--glass-bg);
+    border-radius: var(--radius-large);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* -----------------------------
+   Current Weather Card
+------------------------------*/
+.current-weather-card {
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 230px;
+}
+
+.placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* Top row: city, country, datetime */
+.current-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.current-location {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.current-location h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.current-location span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.current-meta {
+    font-size: 0.8rem;
+    text-align: right;
+    color: var(--text-secondary);
+}
+
+/* Middle row: temperature + icon */
+.current-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.current-temp {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.current-temp-value {
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.current-temp-unit {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.current-description {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+.current-icon-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.current-icon-wrapper img {
+    width: 90px;
+    height: 90px;
+}
+
+.feels-like-text {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Bottom row: details grid */
+.current-details {
+    margin-top: 2px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.detail-item {
+    background: rgba(0, 0, 0, 0.26);
+    border-radius: var(--radius-medium);
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.detail-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+.detail-value {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* -----------------------------
+   Forecast Section
+------------------------------*/
+.forecast-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.forecast-section h2 {
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.forecast-container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.forecast-card {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: var(--radius-medium);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 10px 8px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.forecast-date {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.forecast-icon {
+    width: 50px;
+    height: 50px;
+}
+
+.forecast-temp {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+}
+
+.forecast-temp span {
+    font-size: 0.85rem;
+}
+
+.forecast-temp span.max {
+    font-weight: 600;
+}
+
+.forecast-temp span.min {
+    opacity: 0.8;
+}
+
+.forecast-desc {
+    font-size: 0.8rem;
+    text-align: center;
+    text-transform: capitalize;
+    color: var(--text-secondary);
+}
+
+/* -----------------------------
+   Footer
+------------------------------*/
+.app-footer {
+    margin-top: 4px;
+    font-size: 0.8rem;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.app-footer span {
+    color: var(--accent);
+}
+
+/* -----------------------------
+   Responsive Design
+------------------------------*/
+@media (max-width: 900px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .current-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .forecast-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .app {
+        padding: 18px 16px 14px;
+    }
+
+    .search-bar {
+        flex-direction: column;
+    }
+
+    #search-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .current-main {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .current-temp-value {
+        font-size: 2.5rem;
+    }
+
+    .current-details {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    .forecast-container {
+        grid-template-columns: 1fr;
+    }
+}
